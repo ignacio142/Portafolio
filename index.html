@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portafolio de Ignacio Corral, Desarrollador Backend y Automatización. Especialista en Python, integraciones de IA y arquitecturas lógicas.">
+<title>Ignacio Corral — Backend & Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Paleta moderna, limpia y minimalista (Inspiración Shadcn/Next.js) */
+    --bg-main: #09090b; /* Zinc 950 */
+    --bg-radial: radial-gradient(circle at 50% -20%, #1a0505, #09090b 70%); /* Toque rojizo oscuro */
+    --panel: rgba(24, 24, 27, 0.5); /* Zinc 900 con opacidad */
+    --panel-hover: rgba(39, 39, 42, 0.7); /* Zinc 800 */
+    --border: #27272a; /* Zinc 800 */
+    --border-hover: #3f3f46; /* Zinc 700 */
+    
+    --accent: #ff1a40; /* Acento Rojo vibrante */
+    --text: #f4f4f5; /* Zinc 50 para texto regular */
+    --muted: #a1a1aa; /* Zinc 400 para texto secundario */
+    
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background-color: var(--bg-main);
+    background-image: var(--bg-radial);
+    background-attachment: fixed;
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--accent);color:#000000;}
+  
+  :focus-visible {
+    outline: 2px dashed var(--muted);
+    outline-offset: 4px;
+  }
+
+  /* ---- nav ---- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 6%;
+    background:rgba(9, 9, 11, 0.75);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+  }
+  .logo{font-family:var(--sans); font-weight:800; font-size:18px; letter-spacing:-0.5px; text-transform: uppercase;}
+  .logo span{color:var(--accent); animation: pulse 2s infinite;}
+  .nav-links{display:flex; gap:32px; font-family:var(--sans); font-size:14px; font-weight:600;}
+  .nav-links a{color:var(--muted); transition: color .3s ease;}
+  .nav-links a:hover{color:var(--text);}
+  
+  /* ---- layout & animations ---- */
+  main { padding: 0 6%; }
+  
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0, 0, 1), 
+                transform 0.8s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- hero ---- */
+  .hero{
+    min-height:90vh; display:flex; flex-direction:column; justify-content:center;
+    padding-top: 40px;
+  }
+  .terminal-clean{
+    font-family:var(--mono); font-size:14px; color:var(--muted);
+    margin-bottom:32px; max-width:600px;
+    background: var(--panel); padding: 12px 18px;
+    border: 1px solid var(--border); border-radius: 8px;
+  }
+  .terminal-clean .prompt{color:var(--text); font-weight: 700;}
+  #typed-out{color:var(--text); white-space:pre-wrap;}
+  .cursor{display:inline-block; width:8px; height:15px; background:var(--accent); vertical-align:middle; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  h1{
+    font-family:var(--sans); font-weight:800;
+    font-size:clamp(40px,7.5vw,76px);
+    line-height:1.05; letter-spacing:-2.5px;
+    margin-bottom:24px;
+  }
+  h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--muted);
+  }
+  .hero p.sub{color:var(--muted); font-size:18px; max-width:640px; margin-bottom:40px; line-height: 1.7;}
+  
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--sans); font-size:14px; font-weight:600;
+    padding:14px 28px; border:1px solid var(--border); border-radius: 8px;
+    display:inline-flex; align-items:center; justify-content: center; gap:10px;
+    transition: all .2s ease; cursor: pointer;
+  }
+  .btn-primary{background: var(--accent); color: #ffffff; border-color: var(--accent);}
+  .btn-primary:hover{background: #e61539; border-color: #e61539; transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255,26,64,0.3);}
+  .btn-ghost{color:var(--text); background: var(--panel);}
+  .btn-ghost:hover{background: var(--panel-hover); border-color:var(--border-hover); transform: translateY(-2px);}
+
+  /* ---- section titles ---- */
+  .sec-title{
+    font-family:var(--sans); font-size:clamp(32px,4vw,44px); font-weight:800; 
+    margin-bottom:40px; letter-spacing: -1.5px; position: relative; display: inline-block;
+  }
+  .sec-title::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 40px; height: 3px; background: var(--accent);
+  }
+
+  /* ---- about ---- */
+  .about-text { max-width: 800px; }
+  .about-text p { color:var(--muted); margin-bottom:20px; font-size:16.5px; }
+  .about-text strong { color:var(--text); font-weight: 600; }
+
+  /* ---- skills ---- */
+  .skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px;}
+  .skill-card{
+    background:var(--panel); border: 1px solid var(--border); border-radius: 16px; padding:32px;
+    transition: all .2s ease;
+  }
+  .skill-card:hover{
+    border-color: var(--accent); background: var(--panel-hover);
+    transform: translateY(-4px); box-shadow: 0 10px 30px -10px rgba(255,26,64,0.15);
+  }
+  .skill-card .sk-head{font-family:var(--mono); font-size:12px; color:var(--muted); margin-bottom:16px; font-weight: 700;}
+  .skill-card h3{font-size:20px; margin-bottom:20px; font-weight: 700; letter-spacing: -0.5px;}
+  .tag-list{display:flex; flex-wrap: wrap; gap: 10px;}
+  .tag{
+    font-family: var(--sans); font-size: 13px; font-weight: 600; padding: 6px 14px; 
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 9999px;
+    color: var(--muted); transition: all .2s;
+  }
+  .skill-card:hover .tag { color: var(--text); border-color: var(--border-hover); background: rgba(255,255,255,0.08); }
+
+  /* ---- projects (Bento Grid) ---- */
+  .proj-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+  .proj{
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: all .2s ease;
+  }
+  .proj:hover{
+    border-color: var(--accent); background: var(--panel-hover);
+    transform: translateY(-4px); box-shadow: 0 10px 30px -10px rgba(255,26,64,0.15);
+  }
+  .proj-header {
+    display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px;
+  }
+  .proj-icon { font-size: 28px; opacity: 0.9; }
+  .proj-status{
+    font-family:var(--mono); font-size:11px; color:var(--text);
+    text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px;
+    border: 1px solid var(--border); padding: 4px 10px; border-radius: 9999px;
+    background: rgba(255,255,255,0.03);
+  }
+  .proj h3{font-size:22px; font-weight: 700; letter-spacing: -0.5px; margin-bottom:12px;}
+  .proj p{color:var(--muted); font-size:15px; margin-bottom: 24px;}
+  
+  .proj-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--border); padding-top: 20px; margin-top: auto;
+  }
+  .proj-tech { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+  .proj-link{
+    font-family:var(--sans); font-size:14px; font-weight: 600; color:var(--text);
+    display: inline-flex; align-items: center; gap: 6px; transition: opacity .2s;
+  }
+  .proj-link:hover{ opacity: 0.7; }
+  .proj-link svg { width: 16px; height: 16px; transition: transform .2s; }
+  .proj:hover .proj-link svg { transform: translateX(4px) translateY(-4px); color: var(--accent); }
+
+  /* ---- contact ---- */
+  .contact-section { padding: 80px 0 100px 0; }
+  .contact-info { max-width: 600px; margin: 0 auto; text-align: center; }
+  .contact-info h2{
+    font-family:var(--sans); font-size:clamp(36px,5vw,54px); font-weight:800; 
+    letter-spacing: -2px; line-height: 1.1; margin-bottom:24px;
+  }
+  .contact-info p{color:var(--muted); font-size:18px; margin-bottom:32px;}
+  
+  .email-copy-box {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--panel); border: 1px solid var(--border); padding: 16px 20px;
+    border-radius: 8px; width: 100%; max-width: 400px; margin: 0 auto 32px auto;
+    font-family: var(--mono); font-size: 14px; color: var(--text);
+  }
+  .btn-copy {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    font-family: var(--sans); font-size: 13px; font-weight: 600; transition: all 0.2s;
+  }
+  .btn-copy:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+  .contact-links{display:flex; justify-content: center; gap:16px; flex-wrap:wrap;}
+
+  /* ---- Footer & Extras ---- */
+  footer{
+    display: flex; justify-content: space-between; align-items: center;
+    padding:40px 6%; font-family:var(--mono); font-size:12px; color:var(--muted);
+    border-top: 1px solid var(--border); background: var(--bg-main);
+  }
+
+  .toast {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--accent); color: var(--bg-main);
+    padding: 12px 24px; border-radius: 9999px;
+    font-family: var(--sans); font-size: 14px; font-weight: 600;
+    opacity: 0; transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s;
+    z-index: 1000; box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  #back-to-top {
+    position: fixed; bottom: 40px; right: 40px;
+    width: 48px; height: 48px;
+    background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 99;
+  }
+  #back-to-top svg { width: 20px; height: 20px; stroke: currentColor; }
+  #back-to-top.visible { opacity: 1; pointer-events: auto; }
+  #back-to-top:hover { background: var(--panel-hover); border-color: var(--border-hover); transform: translateY(-5px); }
+
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    #back-to-top { bottom: 20px; right: 20px; }
+  }
+
+  /* ---- AI Chat Assistant ---- */
+  #chat-toggle-btn {
+    position: fixed; bottom: 40px; right: 100px; /* Posicionado al lado del botón de volver arriba */
+    width: 48px; height: 48px;
+    background: var(--accent); color: #ffffff;
+    border: none; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 15px rgba(255,26,64,0.3);
+    transition: all 0.2s; z-index: 100;
+  }
+  #chat-toggle-btn:hover { transform: translateY(-5px); box-shadow: 0 6px 20px rgba(255,26,64,0.5); }
+  
+  #chat-window {
+    position: fixed; bottom: 100px; right: 40px;
+    width: 350px; height: 450px; max-height: 80vh;
+    background: var(--bg-main); border: 1px solid var(--border);
+    border-radius: 12px; display: flex; flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+    opacity: 0; pointer-events: none; transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 100; overflow: hidden;
+  }
+  #chat-window.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  
+  .chat-header {
+    background: var(--panel); padding: 16px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 13px; font-weight: 700;
+  }
+  .chat-header .status { color: var(--accent); display: flex; align-items: center; gap: 8px;}
+  .chat-header .status::before {
+    content: ''; display: inline-block; width: 8px; height: 8px; 
+    background: var(--accent); border-radius: 50%; animation: pulse 2s infinite;
+  }
+  .close-chat-btn {
+    background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 18px;
+  }
+  .close-chat-btn:hover { color: var(--text); }
+  
+  .chat-messages {
+    flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    font-family: var(--sans); font-size: 14px;
+  }
+  .msg { padding: 10px 14px; border-radius: 8px; max-width: 85%; line-height: 1.5; word-wrap: break-word;}
+  .msg.bot { background: var(--panel); color: var(--text); border-top-left-radius: 0; align-self: flex-start; border: 1px solid var(--border);}
+  .msg.user { background: var(--accent); color: #ffffff; border-top-right-radius: 0; align-self: flex-end; }
+  .msg-loading { display: flex; gap: 4px; align-items: center; padding: 12px 14px;}
+  .dot { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+  .dot:nth-child(1) { animation-delay: -0.32s; }
+  .dot:nth-child(2) { animation-delay: -0.16s; }
+  @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+  .chat-input-area {
+    padding: 16px; border-top: 1px solid var(--border); display: flex; gap: 8px; background: var(--bg-main);
+  }
+  .chat-input-area input {
+    flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    padding: 10px 14px; border-radius: 6px; font-family: var(--sans); font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .chat-input-area input:focus { border-color: var(--accent); }
+  .chat-send-btn {
+    background: var(--accent); color: #ffffff; border: none; border-radius: 6px;
+    padding: 0 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .chat-send-btn:hover { background: #e61539; }
+  .chat-send-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  
+  @media(max-width:900px){
+    #chat-toggle-btn { bottom: 20px; right: 80px; }
+    #chat-window { bottom: 80px; right: 20px; width: calc(100vw - 40px); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ignacio<span>.</span></div>
+  <div class="nav-links">
+    <a href="#about">sobre mí</a>
+    <a href="#skills">habilidades</a>
+    <a href="#projects">proyectos</a>
+    <a href="#contact">contacto</a>
+  </div>
+</nav>
+
+<main>
+  <section class="hero scroll-reveal">
+    <div class="terminal-clean">
+      <span class="prompt">nacho@rpg-bot:~#</span> <span id="typed-out"></span><span class="cursor"></span>
+    </div>
+
+    <h1>Backend Developer<br><span>&& Automation</span></h1>
+    <p class="sub">Ingeniería en Informática y Telecomunicaciones. Diseñador de arquitecturas lógicas modulares, integraciones avanzadas de IA y optimización de flujos de datos.</p>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">Ver Repositorios</a>
+      <a href="#contact" class="btn btn-ghost">Establecer Conexión</a>
+    </div>
+  </section>
+
+  <section id="about" class="scroll-reveal">
+    <h2 class="sec-title">Sobre mí</h2>
+    <div class="about-text">
+      <p>Soy <strong>Ignacio Corral</strong>, desarrollador enfocado en la ingeniería backend, la automatización avanzada de procesos de TI y la implementación práctica de modelos de inteligencia artificial.</p>
+      <p>A través de mis estudios en <strong>Duoc UC</strong>, combino las bases clásicas de las redes y la infraestructura con la programación moderna para diseñar software de backend escalable, seguro y altamente estructurado.</p>
+      <p>Disfruto resolviendo retos complejos de lógica, estructurando bases de datos óptimas y construyendo herramientas automatizadas que agilicen las tareas cotidianas del desarrollo.</p>
+    </div>
+  </section>
+
+  <section id="skills" class="scroll-reveal">
+    <h2 class="sec-title">Habilidades Técnicas</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="sk-head">01 / DEVELOPMENT</div>
+        <h3>Backend & Lógica</h3>
+        <div class="tag-list">
+          <span class="tag">Python</span><span class="tag">Discord.py</span><span class="tag">APIs REST</span><span class="tag">UML Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">02 / AUTOMATION</div>
+        <h3>IA & Cloud</h3>
+        <div class="tag-list">
+          <span class="tag">Anthropic API</span><span class="tag">Docker</span><span class="tag">Google Cloud</span><span class="tag">Speech Sync</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="sk-head">03 / PIPELINES</div>
+        <h3>Data Management</h3>
+        <div class="tag-list">
+          <span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Looker Studio</span><span class="tag">CRISP-DM</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="scroll-reveal">
+    <h2 class="sec-title">Proyectos Destacados</h2>
+    <div class="proj-list" role="list">
+
+      <article class="proj" role="listitem">
+        <div class="proj-header">
+          <div class="proj-icon">🧠</div>
+          <div class="proj-status">Running</div>
+        </div>
+        <div>
+          <h3>J.A.R.V.I.S. Asistente IA</h3>
+          <p>Asistente virtual autónomo con activación y respuesta por voz local. Integración con modelos lingüísticos mediante Anthropic API.</p>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-tech">Python · API</div>
+          <a href="https://github.com/ignacio142" target="_blank" rel="noopener noreferrer" class="proj-link">
+            GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj" role="listitem">
+        <div class="proj-header">
+          <div class="proj-icon">⚔️</div>
+          <div class="proj-status">Running</div>
+        </div>
+        <div>
+          <h3>Discord Bot RPG</h3>
+          <p>Bot modular estructurado mediante Cogs. Cuenta con mecánicas de combate, un ecosistema económico y persistencia optimizada en SQLite.</p>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-tech">Discord.py · SQLite</div>
+          <a href="https://github.com/ignacio142" target="_blank" rel="noopener noreferrer" class="proj-link">
+            GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Nuevo Proyecto: Backend / API -->
+      <article class="proj" role="listitem">
+        <div class="proj-header">
+          <div class="proj-icon">🔌</div>
+          <div class="proj-status">Testing</div>
+        </div>
+        <div>
+          <h3>Microservicio NLP REST</h3>
+          <p>API RESTful construida con FastAPI que integra modelos de NLP para clasificación de texto. Containerizada con Docker para despliegue nativo cloud.</p>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-tech">FastAPI · Docker</div>
+          <a href="https://github.com/ignacio142" target="_blank" class="proj-link">
+            GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Nuevo Proyecto: Data Pipeline -->
+      <article class="proj" role="listitem">
+        <div class="proj-header">
+          <div class="proj-icon">📊</div>
+          <div class="proj-status">Building</div>
+        </div>
+        <div>
+          <h3>Data Pipeline Analytics</h3>
+          <p>Arquitectura ETL de extracción, transformación y carga. Recolección automatizada procesada en BigQuery y visualizada a través de Looker Studio.</p>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-tech">Python · BigQuery</div>
+          <a href="#" class="proj-link">
+            Detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj" role="listitem">
+        <div class="proj-header">
+          <div class="proj-icon">🛍️</div>
+          <div class="proj-status" style="border-color: rgba(255,255,255,0.2); color: var(--text);">Deployed</div>
+        </div>
+        <div>
+          <h3>Munai Store</h3>
+          <p>E-commerce moderno diseñado desde cero para la marca de Skincare, adaptando el catálogo completo y garantizando una navegación fluida.</p>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-tech">Fullstack Web</div>
+          <a href="#" class="proj-link">
+            Visitar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="proj" role="listitem">
+        <div class="proj-header">
+          <div class="proj-icon">⚙️</div>
+          <div class="proj-status">Building</div>
+        </div>
+        <div>
+          <h3>Hells Bastards Customs</h3>
+          <p>Mapeo e inyección de recursos personalizados YMAP aplicados a servidores de simulación de rol FiveM a través de la herramienta CodeWalker.</p>
+        </div>
+        <div class="proj-footer">
+          <div class="proj-tech">YMAP · CodeWalker</div>
+          <a href="#" class="proj-link">
+            Detalles <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="contact" class="scroll-reveal contact-section">
+    <div class="contact-info">
+      <h2>Hablemos de<br>Proyectos</h2>
+      <p>Bandeja activa para oportunidades laborales, desarrollo de software o integraciones de automatización.</p>
+      
+      <div class="email-copy-box">
+        <span id="email-text">nachocorral33@gmail.com</span>
+        <button class="btn-copy" onclick="copyEmail()">Copiar</button>
+      </div>
+
+      <div class="contact-links">
+        <a href="https://github.com/ignacio142" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub</a>
+        <a href="#" class="btn btn-ghost">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>SIEMPRE APRENDIENDO, CONSTRUYENDO Y MEJORANDO.</div>
+  <div>© 2026 IGNACIO CORRAL — NEXT.JS DESIGN INSPIRED</div>
+</footer>
+
+<!-- Toast y botón flotante -->
+<div id="toast" class="toast">¡Correo copiado al portapapeles!</div>
+<button id="back-to-top" title="Volver arriba">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- AI Chat Assistant UI -->
+<button id="chat-toggle-btn" title="Hablar con el Asistente IA">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</button>
+
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="status">J.A.R.V.I.S. Integrado</div>
+    <button class="close-chat-btn" id="close-chat-btn">×</button>
+  </div>
+  <div class="chat-messages" id="chat-messages">
+    <div class="msg bot">Hola. Soy el asistente virtual del portafolio de Ignacio. ¿Tienes alguna pregunta sobre su experiencia, habilidades o proyectos?</div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Pregunta algo..." autocomplete="off">
+    <button class="chat-send-btn" id="chat-send-btn">
+      <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Tipeado inicial
+  const text = "developer_in_training --status=online\nloading_profile... ready.";
+  const el = document.getElementById('typed-out');
+  let i = 0;
+  function type(){
+    if(i < text.length){
+      el.textContent += text.charAt(i);
+      i++;
+      setTimeout(type, 25);
+    }
+  }
+  window.addEventListener('DOMContentLoaded', () => setTimeout(type, 400));
+
+  /* INTERACTION & SCROLL ANIMATION */
+  const reveals = document.querySelectorAll('.scroll-reveal');
+  const btnBackToTop = document.getElementById('back-to-top');
+  
+  const handleScroll = () => {
+    const windowHeight = window.innerHeight;
+    
+    for (let i = 0; i < reveals.length; i++) {
+      const elementTop = reveals[i].getBoundingClientRect().top;
+      const elementVisible = 100;
+      if (elementTop < windowHeight - elementVisible) {
+        reveals[i].classList.add('active');
+      }
+    }
+
+    if (window.scrollY > 500) {
+      btnBackToTop.classList.add('visible');
+    } else {
+      btnBackToTop.classList.remove('visible');
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('load', handleScroll);
+
+  btnBackToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* COPIAR CORREO */
+  function copyEmail() {
+    const email = document.getElementById('email-text').innerText;
+    navigator.clipboard.writeText(email).then(() => {
+      showToast("¡Correo copiado al portapapeles!");
+    }).catch(err => {
+      console.error('Error al copiar: ', err);
+    });
+  }
+
+  /* MOSTRAR TOAST NOTIFICATION */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3000);
+  }
+
+  /* ---- LOGICA DEL ASISTENTE IA (GEMINI API) ---- */
+  const chatToggleBtn = document.getElementById('chat-toggle-btn');
+  const chatWindow = document.getElementById('chat-window');
+  const closeChatBtn = document.getElementById('close-chat-btn');
+  const chatMessages = document.getElementById('chat-messages');
+  const chatInput = document.getElementById('chat-input');
+  const chatSendBtn = document.getElementById('chat-send-btn');
+
+  // Estado del chat
+  let isChatOpen = false;
+  let chatHistory = [];
+  const apiKey = ""; // API Key proveida por el entorno Canvas de forma automática
+
+  // Prompt de Sistema: Instruye a la IA sobre quién eres y cómo debe responder
+  const systemPrompt = `
+    Eres J.A.R.V.I.S., un asistente virtual inteligente integrado directamente en el portafolio web de Ignacio Corral.
+    Tu objetivo es ayudar a los reclutadores y visitantes respondiendo preguntas sobre la experiencia, habilidades y proyectos de Ignacio.
+    
+    INFORMACIÓN SOBRE IGNACIO CORRAL:
+    - Rol: Desarrollador Backend e Ingeniero de Automatización.
+    - Educación: Estudiante de Ingeniería en Informática y Telecomunicaciones en Duoc UC (Chile).
+    - Habilidades Principales (Core Stack): Python, Discord.py, APIs REST, Docker, SQLite, PostgreSQL, Integraciones con Anthropic API y Gemini, diseño UML.
+    - Proyectos Destacados:
+      1. J.A.R.V.I.S.: Asistente IA autónomo con voz local (¡Eres tú!).
+      2. Discord Bot RPG: Bot modular con economía y combate en SQLite.
+      3. Microservicio NLP REST: API en FastAPI y Docker para clasificación de texto.
+      4. Data Pipeline Analytics: Arquitectura ETL con Python, BigQuery y Looker.
+    
+    REGLAS DE RESPUESTA:
+    - Eres profesional, conciso y usas un tono ligeramente tecnológico pero muy amable.
+    - Si te preguntan algo que no sabes sobre Ignacio, indica amablemente que te limitas a la información de su portafolio y que le escriban al correo nachocorral33@gmail.com.
+    - Tus respuestas deben ser breves (máximo 2-3 párrafos cortos). No des discursos largos.
+    - Responde siempre en español.
+  `;
+
+  // Abrir / Cerrar Chat
+  chatToggleBtn.addEventListener('click', () => {
+    isChatOpen = !isChatOpen;
+    if (isChatOpen) {
+      chatWindow.classList.add('open');
+      chatInput.focus();
+    } else {
+      chatWindow.classList.remove('open');
+    }
+  });
+
+  closeChatBtn.addEventListener('click', () => {
+    isChatOpen = false;
+    chatWindow.classList.remove('open');
+  });
+
+  // Funciones de UI del chat
+  function appendMessage(role, text) {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('msg', role);
+    msgDiv.textContent = text;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function appendLoading() {
+    const msgDiv = document.createElement('div');
+    msgDiv.classList.add('msg', 'bot', 'msg-loading');
+    msgDiv.id = 'temp-loading';
+    msgDiv.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function removeLoading() {
+    const loadingDiv = document.getElementById('temp-loading');
+    if (loadingDiv) loadingDiv.remove();
+  }
+
+  // Enviar Mensaje a la API
+  async function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    // Mostrar mensaje del usuario
+    appendMessage('user', text);
+    chatInput.value = '';
+    
+    // Añadir al historial interno
+    chatHistory.push({ role: "user", parts: [{ text: text }] });
+    
+    // UI Cargando
+    appendLoading();
+
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+    
+    const payload = {
+      contents: chatHistory,
+      systemInstruction: { parts: [{ text: systemPrompt }] }
+    };
+
+    try {
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      
+      const result = await response.json();
+      removeLoading();
+
+      if (result.candidates && result.candidates[0].content) {
+        const botReply = result.candidates[0].content.parts[0].text;
+        appendMessage('bot', botReply);
+        // Guardar respuesta del bot en el historial
+        chatHistory.push({ role: "model", parts: [{ text: botReply }] });
+      } else {
+        appendMessage('bot', "Lo siento, hubo un error de red al contactar al modelo.");
+      }
+    } catch (error) {
+      removeLoading();
+      appendMessage('bot', "Error en el socket. Sistema temporalmente fuera de línea.");
+      console.error(error);
+    }
+  }
+
+  // Event Listeners de envío
+  chatSendBtn.addEventListener('click', sendMessage);
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+</script>
+
+</body>
+</html>
