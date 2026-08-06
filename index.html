@@ -81,13 +81,6 @@ h1 span{color:transparent;-webkit-text-stroke:1px var(--muted);}
 .proj-tech{font-family:var(--mono);font-size:12px;color:var(--muted);}
 .proj-link{font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text);display:inline-flex;align-items:center;gap:6px;transition:all .3s;}
 .proj:hover .proj-link{color:var(--accent);}
-.dev-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;flex:1;opacity:0.6;min-height:120px;}
-.dev-dots-wrapper{display:flex;align-items:flex-end;gap:6px;color:var(--muted);font-size:16px;font-weight:600;}
-.dot-group{display:flex;gap:3px;margin-bottom:4px;}
-.dot{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:bounce 1.4s infinite ease-in-out both;}
-.dot:nth-child(1){animation-delay:-0.32s;}
-.dot:nth-child(2){animation-delay:-0.16s;}
-@keyframes bounce{0%,80%,100%{transform:scale(0);}40%{transform:scale(1);}}
 .contact-section{padding:80px 0 100px 0;}
 .contact-info{max-width:600px;margin:0 auto;text-align:center;}
 .contact-info h2{font-family:var(--sans);font-size:clamp(36px,5vw,54px);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:24px;}
@@ -116,92 +109,94 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:40p
 <main>
 <section class="hero reveal" data-anim="up">
 <div class="terminal-clean reveal delay-1" data-anim="up">
-<span class="prompt">nacho@rpg-bot:~#</span> <span id="typed-out"></span><span class="cursor"></span>
+<span class="prompt">nacho@root:~#</span> <span id="typed-out"></span><span class="cursor"></span>
 </div>
-<h1 class="reveal delay-2" data-anim="left">Backend Developer<br><span>&& Automation</span></h1>
-<p class="sub reveal delay-3" data-anim="up">Estudiante de Ingeniería en Informática y Telecomunicaciones (Duoc UC). Diseñador de arquitecturas lógicas modulares, integraciones avanzadas de IA y optimización de flujos de datos.</p>
+<h1 class="reveal delay-2" data-anim="left">Soluciones IT<br><span>&& Desarrollo Web</span></h1>
+<p class="sub reveal delay-3" data-anim="up">Estudiante de Ingeniería en Informática y Telecomunicaciones (Duoc UC) basado en San Bernardo, Santiago. Especializado en bases de datos, interfaces frontend y soporte técnico integral de hardware.</p>
 <div class="cta-row reveal delay-4" data-anim="scale">
-<a href="#projects" class="btn btn-primary">Ver Repositorios</a>
+<a href="#projects" class="btn btn-primary">Ver Portafolio</a>
 <a href="#contact" class="btn btn-ghost">Establecer Conexión</a>
 </div>
 </section>
 <section id="about">
 <h2 class="sec-title reveal" data-anim="left">Sobre mí</h2>
 <div class="about-text reveal delay-1" data-anim="up">
-<p>Soy <strong>Ignacio Corral</strong>, desarrollador enfocado en la ingeniería backend, la automatización avanzada de procesos de TI y la implementación práctica de modelos de inteligencia artificial.</p>
-<p>A través de mis estudios en <strong>Duoc UC</strong>, combino las bases clásicas de las redes y la infraestructura con la programación moderna para diseñar software de backend escalable, seguro y altamente estructurado.</p>
-<p>Disfruto resolviendo retos complejos de lógica, estructurando bases de datos óptimas y construyendo herramientas automatizadas que agilicen las tareas cotidianas del desarrollo.</p>
+<p>Soy <strong>Ignacio Corral</strong>, un desarrollador y técnico IT apasionado por entender cómo interactúan el software y el hardware para crear experiencias fluidas y eficientes.</p>
+<p>A través de mi formación en <strong>Duoc UC</strong> y mi experiencia autodidacta, he desarrollado un perfil versátil: desde estructurar bases de datos robustas y crear páginas web dinámicas, hasta diagnosticar cuellos de botella en computadoras de alto rendimiento.</p>
+<p>Disfruto resolviendo retos complejos, ya sea programando la lógica de un servidor, diseñando la carta digital de un restaurante local o administrando la infraestructura de comunidades gaming y podcasts.</p>
 </div>
 </section>
 <section id="skills">
-<h2 class="sec-title reveal" data-anim="left">Habilidades Técnicas</h2>
+<h2 class="sec-title reveal" data-anim="left">Arsenal Técnico</h2>
 <div class="skills-grid">
 <div class="skill-card reveal delay-1" data-anim="scale">
-<div class="sk-head">01 / DEVELOPMENT</div>
-<h3>Backend & Lógica</h3>
+<div class="sk-head">01 / FRONTEND & WEB</div>
+<h3>Diseño de Interfaces</h3>
 <div class="tag-list">
-<span class="tag">Python</span><span class="tag">Discord.py</span><span class="tag">APIs REST</span><span class="tag">UML Design</span>
+<span class="tag">HTML / CSS</span><span class="tag">React</span><span class="tag">Figma</span><span class="tag">Vite</span>
 </div>
 </div>
 <div class="skill-card reveal delay-2" data-anim="scale">
-<div class="sk-head">02 / AUTOMATION</div>
-<h3>IA & Cloud</h3>
+<div class="sk-head">02 / BACKEND & DATA</div>
+<h3>Lógica y Bases de Datos</h3>
 <div class="tag-list">
-<span class="tag">Anthropic API</span><span class="tag">Docker</span><span class="tag">Google Cloud</span><span class="tag">Speech Sync</span>
+<span class="tag">PL/SQL</span><span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">APIs REST</span>
 </div>
 </div>
 <div class="skill-card reveal delay-3" data-anim="scale">
-<div class="sk-head">03 / PIPELINES</div>
-<h3>Data Management</h3>
+<div class="sk-head">03 / IT & HARDWARE</div>
+<h3>Soporte Técnico</h3>
 <div class="tag-list">
-<span class="tag">SQLite</span><span class="tag">PostgreSQL</span><span class="tag">Looker Studio</span><span class="tag">CRISP-DM</span>
+<span class="tag">Troubleshooting PC</span><span class="tag">Optimización</span><span class="tag">Server Admin</span><span class="tag">Discord.py</span>
 </div>
 </div>
 </div>
 </section>
 <section id="projects">
-<h2 class="sec-title reveal" data-anim="left">Proyectos Destacados</h2>
+<h2 class="sec-title reveal" data-anim="left">Trabajo Reciente</h2>
 <div class="proj-list" role="list">
+
 <article class="proj reveal delay-1" data-anim="up" role="listitem">
-<div class="proj-header"><div class="proj-status">Running</div></div>
-<h3>J.A.R.V.I.S. Asistente IA</h3>
-<p>Asistente virtual autónomo con activación y respuesta por voz local. Integración con modelos lingüísticos mediante Anthropic API.</p>
-<div class="proj-footer"><div class="proj-tech">Python · API</div><a href="https://github.com/ignacio142" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a></div>
+<div class="proj-header"><div class="proj-status" style="border-color:rgba(255,255,255,0.2)">Deployed</div></div>
+<h3>La Nostra Casa</h3>
+<p>Prototipo de menú digital y plataforma de reservas para un restaurante italiano en Las Condes. Diseño moderno con animaciones CSS e interfaz responsiva.</p>
+<div class="proj-footer"><div class="proj-tech">HTML · CSS · React</div><a href="#" class="proj-link">Ver Demo →</a></div>
 </article>
+
 <article class="proj reveal delay-2" data-anim="up" role="listitem">
+<div class="proj-header"><div class="proj-status">Running</div></div>
+<h3>Roleplay Server Admin</h3>
+<p>Administración de infraestructura, configuración técnica y automatización de whitelists para ecosistemas y comunidades de GTA V Roleplay.</p>
+<div class="proj-footer"><div class="proj-tech">FiveM · Automatización</div><a href="#contact" class="proj-link">Consultar →</a></div>
+</article>
+
+<article class="proj reveal delay-3" data-anim="up" role="listitem">
+<div class="proj-header"><div class="proj-status">Running</div></div>
+<h3>Asistencia Técnica PC</h3>
+<p>Servicio integral de armado de equipos, resolución de cuellos de botella (CPU/GPU) y optimización de rendimiento para setups gaming y de trabajo.</p>
+<div class="proj-footer"><div class="proj-tech">Hardware · Soporte</div><a href="#contact" class="proj-link">Contactar →</a></div>
+</article>
+
+<article class="proj reveal delay-1" data-anim="up" role="listitem">
 <div class="proj-header"><div class="proj-status">Running</div></div>
 <h3>Discord Bot RPG</h3>
-<p>Bot modular estructurado mediante Cogs. Cuenta con mecánicas de combate, un ecosistema económico y persistencia optimizada en SQLite.</p>
-<div class="proj-footer"><div class="proj-tech">Python</div><a href="https://github.com/ignacio142" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a></div>
+<p>Bot modular estructurado en Python. Cuenta con mecánicas de combate, un ecosistema económico y persistencia optimizada en bases de datos.</p>
+<div class="proj-footer"><div class="proj-tech">Python · SQLite</div><a href="https://github.com/ignacio142" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a></div>
 </article>
-<article class="proj reveal delay-3" data-anim="up" role="listitem">
-<div class="proj-header"><div class="proj-status">Testing</div></div>
-<h3>Microservicio NLP REST</h3>
-<p>API RESTful construida con FastAPI que integra modelos de NLP para clasificación de texto. Containerizada con Docker para nube.</p>
-<div class="proj-footer"><div class="proj-tech">FastAPI · Docker</div><a href="https://github.com/ignacio142" target="_blank" class="proj-link">GitHub →</a></div>
-</article>
-<article class="proj reveal delay-1" data-anim="up" role="listitem">
-<div class="proj-header"><div class="proj-status">Building</div></div>
-<h3>Data Pipeline Analytics</h3>
-<p>Arquitectura ETL de extracción, transformación y carga. Recolección automatizada procesada en BigQuery y Looker Studio.</p>
-<div class="proj-footer"><div class="proj-tech">Python · BigQuery</div><a href="#" class="proj-link">Detalles →</a></div>
-</article>
+
 <article class="proj reveal delay-2" data-anim="up" role="listitem">
-<div class="proj-header"><div class="proj-status" style="border-color:rgba(255,255,255,0.2)">Deployed</div></div>
-<h3>Munai Store</h3>
-<p>E-commerce moderno diseñado desde cero para la marca de Skincare, adaptando el catálogo completo y garantizando fluidez.</p>
-<div class="proj-footer"><div class="proj-tech">Fullstack Web</div><a href="#" class="proj-link">Visitar →</a></div>
+<div class="proj-header"><div class="proj-status">Testing</div></div>
+<h3>Ecosistema Podcast</h3>
+<p>Configuración técnica, estructuración digital de temáticas y diseño de identidad visual (banners) orientada a creadores de contenido multimedia.</p>
+<div class="proj-footer"><div class="proj-tech">Media · Setup</div><a href="#" class="proj-link">Detalles →</a></div>
 </article>
-<article class="proj reveal delay-3" data-anim="up" role="listitem">
-<div class="proj-header"><div class="proj-status">Building</div></div>
-<div class="dev-placeholder"><div class="dev-dots-wrapper"><span>En desarrollo</span><div class="dot-group"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div></div>
-</article>
+
 </div>
 </section>
 <section id="contact" class="contact-section reveal" data-anim="up">
 <div class="contact-info">
 <h2>Hablemos de<br>Proyectos</h2>
-<p>Bandeja activa para oportunidades laborales, desarrollo de software o integraciones de automatización.</p>
+<p>Bandeja activa para desarrollo web, soporte técnico de hardware o integración de sistemas.</p>
 <div class="email-copy-box">
 <span id="email-text">nachocorral33@gmail.com</span>
 <button class="btn-copy" onclick="copyEmail()">Copiar</button>
