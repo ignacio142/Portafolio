@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ignacio Corral — Backend, Data & Automatización</title>
+<title>Ignacio Corral — Software Developer | Portfolio 2026</title>
 <meta name="description" content="Portafolio de Ignacio Corral: backend, data/ML, automatización RPA, web y videojuegos. Incluye un juego jugable en la página.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -102,6 +102,8 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 .toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%,100px);background:var(--ac);padding:12px 24px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transition:.4s;z-index:200}.toast.on{transform:translate(-50%,0);opacity:1}
 @media(max-width:900px){.hero,.about,.gm{grid-template-columns:1fr}.gm{gap:32px}.game-frame{margin:auto}.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,8,10,.97);border-bottom:1px solid var(--line)}.links.open{display:flex}.links a{padding:16px 6%;border-top:1px solid var(--line)}section{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+:root{--bg:#090e1a;--panel:#111a2c;--line:#28354d;--ac:#769bff;--cy:#a78bfa;--tx:#f1f5ff;--mu:#aab8d0}#bg{background:radial-gradient(ellipse at 75% 0%,#202044,#090e1a 65%)}nav{background:rgba(9,14,26,.92)}h1 em{background:linear-gradient(100deg,#769bff,#b9a1ff);background-clip:text;color:transparent}.btn.p,.f.on{color:#091126}.hero{min-height:78vh}.term{background:#10182a;box-shadow:0 30px 80px -30px #5865b8}.card:before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0),rgba(118,155,255,.12),transparent 65%)}.card{border-radius:14px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.theme-toggle{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:8px 13px;cursor:pointer}.searchline{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;color:var(--mu);font-size:13px}.searchline input{flex:1;min-width:min(100%,240px);padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit}.studio{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,48px);background:linear-gradient(140deg,var(--panel),var(--bg))}.studio-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}.studio-head small,.studio .card small{font:700 11px var(--mono);color:var(--cy);letter-spacing:1px}.studio-head h2{font-size:clamp(28px,5vw,55px);line-height:1.1;margin:12px 0}.studio-head h2 span,.studio-mark span{color:var(--ac)}.studio-head p,.studio-note{color:var(--mu)}.studio-mark{font-size:clamp(42px,9vw,100px);font-weight:800;line-height:1}.studio-note{margin-top:24px;font-size:13px}.cover{height:105px;border-radius:10px;display:grid;place-items:center;font-size:54px;margin-bottom:18px;color:white}.snow{background:linear-gradient(140deg,#244b8e,#6099c6)}.food{background:linear-gradient(140deg,#963d2b,#d99740)}.doctor{background:linear-gradient(140deg,#245b62,#63a89a)}.light{--bg:#f4f6fc;--panel:#fff;--line:#d4ddeb;--ac:#3659bd;--cy:#6941b8;--tx:#15213a;--mu:#465674}.light #bg{background:#f4f6fc;opacity:.2}.light nav,.light .links{background:#f4f6fc}.light .term{background:#10182a;color:#fff}.light .term pre{color:#c4cee2}.light .term .k{color:#a78bfa}.light .term .r{color:#93b4ff}.light .btn.p,.light .f.on{color:white}.light .stt.live{color:#16703b}.light .stt.wip{color:#8b5800}.light .tag{background:#eef2f9}.light kbd{color:white}.light .toast{color:white}.mail{overflow-wrap:anywhere}.rv{opacity:1;transform:none}@media(max-width:900px){.links{background:var(--bg)}.hero{min-height:auto;padding:64px 0}.studio-mark{display:none}nav{gap:12px}.burger{margin-left:auto}}@media(max-width:450px){h1{letter-spacing:-2px}.mail{flex-wrap:wrap}.stat b{font-size:32px;min-width:45px}.term pre{font-size:11px}.game-frame{width:100%}} 
 </style>
 </head>
 <body>
@@ -109,26 +111,26 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <nav>
 <a href="#top" class="logo">Ignacio<span>.</span>Corral</a>
 <button class="burger" id="bg-btn" aria-label="Menú">☰</button>
-<div class="links" id="links"><a href="#about">Sobre mí</a><a href="#skills">Stack</a><a href="#projects">Proyectos</a><a href="#game">Juego</a><a href="#contact">Contacto</a></div>
+<div class="links" id="links"><a href="#about">Sobre mí</a><a href="#skills">Stack</a><a href="#projects">Proyectos</a><a href="#learning">Formación</a><a href="#studio">Estudio</a><a href="#game">Juego</a><a href="#contact">Contacto</a></div><button class="theme-toggle" id="theme" aria-label="Cambiar tema">☀</button>
 </nav>
 <main id="top">
 <header class="hero">
 <div class="rv">
 <div class="chip"><i></i>Disponible para proyectos y práctica</div>
-<h1>Construyo<br><em>sistemas que</em><br>funcionan.</h1>
+<h1>Diseño ideas.<br><em>Construyo</em><br>soluciones.</h1>
 <div class="role">&gt; <b id="role"></b><u></u></div>
-<p class="sub">Estudiante de Ingeniería en Informática y Telecomunicaciones (mención Automatización) en Duoc UC, Santiago. Backend, datos, automatización y desarrollo web/juegos, de la base de datos a la interfaz.</p>
+<p class="sub">Estudiante de Ingeniería en Informática y Telecomunicaciones (mención Automatización) en Duoc UC, Santiago. Desarrollo de software, inteligencia artificial, automatización y videojuegos. Transformo ideas en soluciones digitales, desde la arquitectura hasta la experiencia de usuario.</p>
 <div class="row"><a href="#projects" class="btn p">Ver proyectos →</a><a href="#game" class="btn">▶ Jugar Sleigh Dash</a></div>
 </div>
 <div class="term rv" style="transition-delay:.2s">
 <div class="hd"><i></i><i></i><i></i></div>
 <pre><span class="k">const</span> ignacio = {
-  <span class="k">rol</span>: <span class="s">"Backend &amp; Automation Dev"</span>,
+  <span class="k">rol</span>: <span class="s">"Software Developer"</span>,
   <span class="k">estudia</span>: <span class="s">"Duoc UC"</span>,
   <span class="k">ciudad</span>: <span class="s">"Santiago, Chile"</span>,
   <span class="k">stack</span>: [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"React"</span>,
           <span class="s">"GCP"</span>, <span class="s">"Selenium"</span>],
-  <span class="k">construyendo</span>: <span class="s">"Sleigh Dash 🎅"</span>,
+  <span class="k">construyendo</span>: <span class="s">"NAXO STUDIOS"</span>,
   <span class="k">status</span>: <span class="r">"online"</span>
 };</pre>
 </div>
@@ -138,13 +140,13 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <main>
 <section id="about">
 <div class="about">
-<div class="rv"><h2 class="st"><small>01 / Sobre mí</small>Del esquema SQL al juego en pantalla</h2>
+<div class="rv"><h2 class="st"><small>01 / Sobre mí</small>Tecnología con propósito</h2>
 <p>Soy <strong>Ignacio Corral</strong>, estudiante en <strong>Duoc UC</strong>. Me muevo entre el <strong>backend</strong> y las bases de datos, los <strong>pipelines de datos y machine learning</strong>, la <strong>automatización de procesos (RPA)</strong> y el desarrollo web y de videojuegos.</p>
 <p>Este año trabajé en proyectos académicos y personales: un pipeline ETL en Google Cloud, modelos de ML y Deep Learning, un robot RPA con Selenium, una plataforma de inglés gamificada y un juego que puedes probar en esta misma página.</p>
 <p>Me interesa que lo técnico venga con identidad visual: interfaces cuidadas, animaciones fluidas y código ordenado.</p></div>
 <div class="stats rv" style="transition-delay:.15s">
 <div class="stat"><b data-n="0" id="n-p">0</b><span>proyectos destacados en este portafolio</span></div>
-<div class="stat"><b data-n="5">0</b><span>áreas: backend, data/ML, RPA, web y juegos</span></div>
+<div class="stat"><b data-n="6">0</b><span>áreas: software, datos, RPA, web, móvil y juegos</span></div>
 <div class="stat"><b data-n="1">0</b><span>videojuego jugable aquí mismo</span></div>
 </div></div>
 </section>
@@ -155,13 +157,21 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <section id="projects">
 <h2 class="st rv"><small>03 / Proyectos 2026</small>Lo que construí este año</h2>
 <p class="lead rv">Filtra por área. Cada tarjeta resume el problema, la solución y las tecnologías usadas.</p>
-<div class="filters rv" id="filters"></div>
+<div class="searchline"><input id="search" type="search" placeholder="Buscar proyecto o tecnología…" aria-label="Buscar proyectos"><span id="results" aria-live="polite"></span></div><div class="filters rv" id="filters"></div>
 <div class="grid" id="pj"></div>
 </section>
+<section id="learning"><h2 class="st"><small>04 / Formación 2026</small>Aprendizaje aplicado</h2><p class="lead">Ingeniería en Informática · Duoc UC · 2024 — Actualidad. Competencias académicas y proyectos prácticos.</p><div class="grid learning">
+<article class="card"><h3>IA y ciencia de datos</h3><p>CRISP-DM, preprocesamiento, visualización, métricas, CNN y fundamentos de Transformers.</p></article>
+<article class="card"><h3>Automatización e integración</h3><p>Rocketbot, APIs REST, JWT, JSON, Excel, correo y telemetría.</p></article>
+<article class="card"><h3>Arquitectura y procesos</h3><p>UML, BPMN 2.0, Bizagi, AS-IS / TO-BE, SOA y diseño modular.</p></article>
+<article class="card"><h3>Gobierno y gestión TI</h3><p>Gobierno de datos, PMBOK, stakeholders, riesgos, CAPEX, OPEX, VAN, TIR y PRI.</p></article>
+<article class="card"><h3>Big Data y cloud</h3><p>Fundamentos de Spark, Hadoop, MongoDB, ETL y Google Cloud.</p></article>
+<article class="card"><h3>Desarrollo móvil</h3><p>Kotlin, Room, Firebase Authentication, Gradle y pruebas Android.</p></article></div></section>
+<section id="studio"><div class="studio"><div class="studio-head"><div><small>05 / INDEPENDENT GAME DEVELOPMENT</small><h2>NAXO<span> STUDIOS</span></h2><p>Mi iniciativa de videojuegos independientes. Diseño original, desarrollo por fases y optimización móvil.</p></div><div class="studio-mark" aria-hidden="true">N<span>.</span></div></div><div class="grid"><article class="card"><div class="cover snow">✦</div><small>BETA · ANDROID / WEB</small><h3>Sleigh Dash</h3><p>Runner navideño de tres carriles.</p><a class="go" href="#game">Jugar demo →</a></article><article class="card"><div class="cover food">♨</div><small>EN DESARROLLO · 3D</small><h3>Bob Apetit!</h3><p>Simulación de cocina con Bob, un pug chef.</p></article><article class="card"><div class="cover doctor">+</div><small>PLANIFICACIÓN · 2D</small><h3>Doctor Disaster!</h3><p>Simulación quirúrgica con humor absurdo y arte original.</p></article></div><p class="studio-note">Metodología NAXO STUDIOS V1.0 · Planificación, arquitectura, implementación, pruebas y validación por fases.</p></div></section>
 <section id="game">
 <div class="gm rv">
 <div>
-<h2 class="st"><small>04 / Jugable</small>Sleigh Dash</h2>
+<h2 class="st"><small>06 / Jugable</small>Sleigh Dash</h2>
 <p style="color:var(--mu);max-width:520px">Un runner navideño: esquiva obstáculos, recoge regalos, usa el impulso y cuida tus vidas. Corre directo en el navegador (desktop y móvil) y también existe como app Android.</p>
 <div class="keys"><span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd></span>Cambiar de carril
 <span><kbd>↑</kbd> / <kbd>W</kbd> / <kbd>Espacio</kbd></span>Saltar
@@ -178,7 +188,7 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 <section id="contact" class="contact">
 <div class="rv">
 <h2>¿Hacemos algo<br><em style="font-style:normal;color:var(--ac)">juntos?</em></h2>
-<p class="lead" style="margin-inline:auto">Abierto a oportunidades de desarrollo backend, datos, automatización y práctica profesional.</p>
+<p class="lead" style="margin-inline:auto">Abierto a oportunidades de desarrollo de software, inteligencia artificial, automatización y práctica profesional.</p>
 <div class="mail"><span id="mail">nachocorral33@gmail.com</span><button id="copy">Copiar</button></div>
 <div class="row" style="justify-content:center"><a class="btn p" href="mailto:nachocorral33@gmail.com">Escribirme</a><a class="btn" href="https://github.com/ignacio142" target="_blank" rel="noopener noreferrer">GitHub</a></div>
 </div>
@@ -190,8 +200,14 @@ footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;paddin
 /* ====== EDITA AQUÍ ====== */
 const GAME_SRC='sleigh-dash.html'; // o la URL de tu GitHub Pages del juego
 const GH='https://github.com/ignacio142'; // pon el repo de cada proyecto en "l" si quieres
-const CATS={all:'Todos',web:'Web',back:'Backend & IA',data:'Data & ML',auto:'Automatización',game:'Juegos'};
+const CATS={all:'Todos',web:'Web',back:'Backend & IA',data:'Data & ML',auto:'Automatización',mobile:'Móvil',game:'Juegos'};
 const P=[
+{c:'auto',s:'live',t:'MeteoStream · Rocketbot',d:'Automatización meteorológica con cuatro robots, integración REST con JWT, telemetría, consolidación Excel y envío de correo.',k:['Rocketbot','REST API','JWT','Excel','SMTP/IMAP']},
+{c:'mobile',s:'live',t:'TiendaComputacion',d:'Aplicación Android con catálogo, carrito, autenticación y persistencia local.',k:['Kotlin','Room','Firebase Auth','Android']},
+{c:'back',s:'live',t:'FoodExpress',d:'Sistema académico de pedidos, descuentos, validaciones y estados.',k:['Kotlin','POO']},
+{c:'web',s:'live',t:'Vets por el Mundo',d:'Landing y registro de usuarios con persistencia en base de datos.',k:['PHP','MySQL','JavaScript']},
+{c:'game',s:'wip',t:'Bob Apetit!',d:'Simulador de cocina 3D para móviles, con personajes originales y controles táctiles y por movimiento.',k:['Game Design','Android','3D']},
+{c:'game',s:'plan',t:'Doctor Disaster!',d:'Proyecto de simulación quirúrgica 2D y humor absurdo, en fase de planificación.',k:['Unity 6','C#','URP 2D','Input System']},
 {c:'game',s:'play',t:'Sleigh Dash',d:'Runner navideño con regalos, impulso y vidas. Versión web jugable en esta página y app Android.',k:['JavaScript','Canvas','Android'],l:'#game',x:'Jugar ahora →'},
 {c:'web',s:'wip',t:'EngliGo AI',d:'Plataforma gamificada para aprender inglés, con esquema SQL de alumnos, roles y simulaciones con IA.',k:['React','Vite','WebGL','Node/Express','SQL']},
 {c:'back',s:'wip',t:'J.A.R.V.I.S.',d:'Asistente personal con búsqueda web, voz sintetizada y un orbe animado reactivo al audio.',k:['Python','pywebview','Claude API','edge-tts']},
@@ -199,7 +215,7 @@ const P=[
 {c:'data',s:'live',t:'FruitVision',d:'Clasificación de frutas con redes convolucionales (CNN) expuesta mediante una API REST. Deep Learning AVY1103.',k:['Deep Learning','CNN','API REST','Python']},
 {c:'data',s:'live',t:'Pipeline ETL en Google Cloud',d:'Flujo Big Data completo: limpieza, almacenamiento, consulta y visualización de datos.',k:['Dataprep','Cloud Storage','BigQuery','Looker Studio']},
 {c:'data',s:'live',t:'Desigualdad económica · CASEN 2022',d:'Análisis de machine learning sobre datos CASEN 2022 siguiendo la metodología CRISP-DM.',k:['Machine Learning','CRISP-DM','Python']},
-{c:'auto',s:'live',t:'RPA METEOSTREAM',d:'Robot con Selenium que monitorea estaciones y alertas meteorológicas, cruza umbrales y despacha avisos. 4 scripts + informe técnico.',k:['Selenium','Python','RPA','Web scraping']},
+{c:'auto',s:'live',t:'MeteoStream · Selenium',d:'Robot con Selenium que monitorea estaciones y alertas meteorológicas, cruza umbrales y despacha avisos. 4 scripts + informe técnico.',k:['Selenium','Python','RPA','Web scraping']},
 {c:'web',s:'live',t:'ClinicaSalud',d:'Portal de autoagendamiento médico simulado (Sprint 1 · MVP) con flujo claro y animaciones. Trabajo en equipo.',k:['HTML','CSS','JavaScript','UX']},
 {c:'web',s:'live',t:'La Nostra Casa',d:'Sitio para un restaurante italiano, con pulido visual, animaciones y ajustes responsive.',k:['HTML','CSS','JavaScript'],l:'https://ignacio142.github.io/La_nostra_casa/',x:'Ver sitio →'},
 {c:'web',s:'live',t:'Munai Store',d:'Front-end de e-commerce para una marca chilena de skincare, con estética natural y orgánica.',k:['HTML','CSS','JavaScript','E-commerce']},
@@ -209,30 +225,36 @@ const P=[
 const SK=[['01 / BACKEND','Backend & Bases de datos',['Python','SQL / PL-SQL','Node.js','APIs REST','Discord.py','SQLite','PostgreSQL']],
 ['02 / FRONTEND','Web & Gráficos',['JavaScript','React','Vite','Three.js','WebGL','Framer Motion','HTML / CSS']],
 ['03 / DATA','Data & Machine Learning',['Machine Learning','Deep Learning','CRISP-DM','ETL','BigQuery','Looker Studio']],
-['04 / AUTOMATION','Automatización & Cloud',['Selenium (RPA)','Google Cloud','Docker','GitHub','Unity','UML']]];
+['04 / AUTOMATION','Automatización & Cloud',['Rocketbot','Selenium (RPA)','JWT','SMTP / IMAP','Google Cloud','Docker']],
+['05 / MOBILE','Desarrollo móvil',['Kotlin','Android Studio','Room','Firebase Auth','Gradle']],
+['06 / ENGINEERING','Ingeniería de software',['Java','POO','UML','BPMN 2.0','SOA','Git','Postman']],
+['07 / AI','Inteligencia artificial',['CNN','Transformers','Clasificación de imágenes','Jupyter','Pandas','Matplotlib']],
+['08 / GAME DEV','Videojuegos · En aprendizaje',['Unity 6','C#','URP 2D','Input System','Game Design']]];
 /* ====== FIN ====== */
 const $=s=>document.querySelector(s);
 $('#mq').innerHTML=[...new Set(P.flatMap(p=>p.k).concat(SK.flatMap(s=>s[2])))].map(t=>`<span>${t}</span>`).join('');
 $('#mq').innerHTML+=$('#mq').innerHTML;
 $('#n-p').dataset.n=P.length;
 $('#sk').innerHTML=SK.map(s=>`<div class="card sk rv"><div class="n">${s[0]}</div><h3>${s[1]}</h3><div class="tags">${s[2].map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
-const ST={live:['live','Completado'],wip:['wip','En desarrollo'],play:['play','Jugable']};
-$('#pj').innerHTML=P.map(p=>`<article class="card rv" data-c="${p.c}"><div class="top"><span class="stt ${ST[p.s][0]}">${ST[p.s][1]}</span><span>2026</span></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.k.map(t=>`<span class="tag">${t}</span>`).join('')}</div><a class="go" href="${p.l||GH}" ${p.l&&p.l[0]=='#'?'':'target="_blank" rel="noopener noreferrer"'}>${p.x||'Ver en GitHub →'}</a></article>`).join('');
+const ST={live:['live','Completado'],wip:['wip','En desarrollo'],play:['play','Jugable'],plan:['wip','Planificación']};
+$('#pj').innerHTML=P.map(p=>`<article class="card rv" data-c="${p.c}"><div class="top"><span class="stt ${ST[p.s][0]}">${ST[p.s][1]}</span><span>2026</span></div><h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.k.map(t=>`<span class="tag">${t}</span>`).join('')}</div><a class="go" href="${p.l||GH}" ${p.l&&p.l[0]=='#'?'':'target="_blank" rel="noopener noreferrer"'}>${p.x||(p.l?'Ver proyecto →':'Ver perfil GitHub →')}</a></article>`).join('');
 $('#filters').innerHTML=Object.entries(CATS).map(([k,v],i)=>`<button class="f${i?'':' on'}" data-f="${k}">${v}</button>`).join('');
-$('#filters').onclick=e=>{const b=e.target.closest('.f');if(!b)return;document.querySelectorAll('.f').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('#pj .card').forEach(c=>c.classList.toggle('hide',b.dataset.f!='all'&&c.dataset.c!=b.dataset.f))};
+let active='all';
+function filter(){const q=$('#search').value.toLocaleLowerCase().trim();let count=0;document.querySelectorAll('#pj .card').forEach((c,i)=>{const p=P[i];const show=(active==='all'||p.c===active)&&[p.t,p.d,...p.k].join(' ').toLocaleLowerCase().includes(q);c.classList.toggle('hide',!show);if(show)count++});$('#results').textContent=count+' de '+P.length+' proyectos';}
+$('#filters').onclick=e=>{const b=e.target.closest('.f');if(!b)return;active=b.dataset.f;document.querySelectorAll('.f').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});filter()};$('#search').addEventListener('input',filter);filter();
 /* reveal + contadores */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n;let i=0;const t=setInterval(()=>{i++;c.textContent=i;if(i>=n)clearInterval(t)},Math.max(30,900/n))});io.unobserve(e.target)}),{threshold:.1});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(c=>{const n=+c.dataset.n;let i=0;const t=setInterval(()=>{i++;c.textContent=i;if(i>=n)clearInterval(t)},Math.max(30,900/Math.max(1,n)))});io.unobserve(e.target)}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 /* spotlight en tarjetas */
 document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
 /* texto rotativo */
-const R=['Backend Developer','Data & Machine Learning','Automatización RPA','Web & Game Dev'];let ri=0,ci=0,del=false;
+const R=['Software Developer','Backend & REST APIs','AI & Deep Learning','Automatización RPA','Mobile & Game Development'];let ri=0,ci=0,del=false;
 (function tp(){const w=R[ri];$('#role').textContent=w.slice(0,ci);if(!del&&ci==w.length){del=true;return setTimeout(tp,1400)}if(del&&ci==0){del=false;ri=(ri+1)%R.length}ci+=del?-1:1;setTimeout(tp,del?30:70)})();
 /* barra de progreso + menú */
 addEventListener('scroll',()=>$('#bar').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%',{passive:true});
-$('#bg-btn').onclick=()=>$('#links').classList.toggle('open');$('#links').onclick=()=>$('#links').classList.remove('open');
-/* cursor */
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){document.body.classList.add('fine');const d=$('#dot'),r=$('#ring');let x=0,y=0,rx=0,ry=0;
+$('#bg-btn').onclick=()=>{const open=$('#links').classList.toggle('open');$('#bg-btn').setAttribute('aria-expanded',String(open))};$('#links').onclick=()=>{$('#links').classList.remove('open');$('#bg-btn').setAttribute('aria-expanded','false')};
+/* cursor desactivado para conservar accesibilidad */
+if(false){document.body.classList.add('fine');const d=$('#dot'),r=$('#ring');let x=0,y=0,rx=0,ry=0;
 addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px)`;r.classList.toggle('big',!!e.target.closest('a,button'));const g=e.target.closest('.game-frame');d.style.opacity=r.style.opacity=g?0:1});
 (function f(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(f)})()}
 /* fondo de partículas */
@@ -241,7 +263,7 @@ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;pts=Array.from({length
 addEventListener('mousemove',e=>{m.x=e.clientX;m.y=e.clientY});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 (function f(){g.clearRect(0,0,W,H);pts.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-const dx=p.x-m.x,dy=p.y-m.y,dm=Math.hypot(dx,dy);if(dm<130){p.x+=dx/dm*1.2;p.y+=dy/dm*1.2}
+const dx=p.x-m.x,dy=p.y-m.y,dm=Math.hypot(dx,dy);if(dm>0&&dm<130){p.x+=dx/dm*1.2;p.y+=dy/dm*1.2}
 g.fillStyle='rgba(255,26,64,.7)';g.beginPath();g.arc(p.x,p.y,1.6,0,6.3);g.fill();
 for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<120){g.strokeStyle=`rgba(255,26,64,${.18*(1-d/120)})`;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}});requestAnimationFrame(f)})()})();
 /* juego */
@@ -251,6 +273,8 @@ $('#play').onclick=load;
 $('#fs').onclick=()=>{load();const rq=fr.requestFullscreen||fr.webkitRequestFullscreen;rq?rq.call(fr):open(GAME_SRC,'_blank')};
 /* correo */
 $('#copy').onclick=()=>navigator.clipboard.writeText($('#mail').innerText).then(()=>{const t=$('#toast');t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2500)});
+
+const theme=$('#theme');function setTheme(light){document.documentElement.classList.toggle('light',light);theme.textContent=light?'☾':'☀';theme.setAttribute('aria-pressed',String(light));try{localStorage.setItem('portfolio-theme',light?'light':'dark')}catch{}}try{setTheme(localStorage.getItem('portfolio-theme')==='light')}catch{}theme.onclick=()=>setTheme(!document.documentElement.classList.contains('light'));
 </script>
 </body>
 </html>
